@@ -22,8 +22,8 @@ S000-FR-003.e No circular dependencies. No crate depends on `outcalld`, `outcall
 
 S000-FR-004 [P1] `outcall-api` **MUST** define these constants:
 S000-FR-004.a `UNREACHABLE_EXIT_CODE: i32 = 5` — exit code when agent shim cannot reach outcalld
-S000-FR-004.b `DEFAULT_HOST_SOCKET: &str = "/run/outcall/host.sock"` — host API socket path
-S000-FR-004.c `DEFAULT_AGENT_SOCKET: &str = "/run/outcall/agent.sock"` — agent API socket path
+S000-FR-004.b `DEFAULT_HOST_SOCKET: &str = "/tmp/outcall/host.sock"` — host-side host API socket path
+S000-FR-004.c `DEFAULT_AGENT_SOCKET: &str = "/tmp/outcall/agent.sock"` — host-side agent API socket path. Inside managed containers the agent socket is mounted at `AGENT_SOCKET_CONTAINER_PATH` (`/run/outcall/agent.sock`, S008-FR-004).
 S000-FR-004.d `DEFAULT_BRIDGE_NAME: &str = "outcall0"` — bridge interface name
 
 ### Shared types (outcall-api)

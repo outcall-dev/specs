@@ -4,7 +4,7 @@
 
 S004-FR-001 [P1] `outcalld` **MUST** create the `agent.sock` Unix domain socket. The agent process **MUST NOT** create, bind, or modify the socket. The socket is a server socket owned by `outcalld`.
 
-S004-FR-002 [P1] The default socket path **MUST** be `/run/outcall/agent.sock`, defined as `DEFAULT_AGENT_SOCKET` in `outcall-api`. The path **MUST** be configurable via `outcalld --agent-socket <path>`; `--agent-socket-host-path` remains a compatibility alias.
+S004-FR-002 [P1] The default host-side socket path **MUST** be `/tmp/outcall/agent.sock`, defined as `DEFAULT_AGENT_SOCKET` in `outcall-api`. Managed containers reach it at `/run/outcall/agent.sock`, defined as `AGENT_SOCKET_CONTAINER_PATH`. The path **MUST** be configurable via `outcalld --agent-socket <path>`; `--agent-socket-host-path` remains a compatibility alias.
 
 S004-FR-003 [P1] `outcalld` **MUST** remove the socket file on clean shutdown (SIGINT, SIGTERM). If the socket file already exists at startup, `outcalld` **MUST** remove it before binding (stale socket recovery).
 

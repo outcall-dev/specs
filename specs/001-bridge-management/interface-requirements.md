@@ -58,7 +58,7 @@ outcall bridge up        # initialize bridge + apply nftables rules
 outcall bridge down      # tear down bridge + remove nftables rules
 ```
 
-All commands accept the global `--socket <path>` flag (default: `/run/outcall/host.sock`).
+All commands accept the global `--socket <path>` flag (default: `/tmp/outcall/host.sock`).
 
 ### S001-IF-005 CLI output format [P1]
 
@@ -89,7 +89,7 @@ Bridge is down.
 
 ### S001-IF-006 Host socket protocol [P1]
 
-The host API uses HTTP/1.1 served by axum over a Unix domain socket. The socket path defaults to `/run/outcall/host.sock`.
+The host API uses HTTP/1.1 served by axum over a Unix domain socket. The socket path defaults to `/tmp/outcall/host.sock`.
 
 All responses use the `ApiResponse<T>` JSON envelope:
 
@@ -130,4 +130,4 @@ outcalld --socket /tmp/out.sock      # custom socket path
 | Flag | Default | Description |
 |------|---------|-------------|
 | `--bridge` | `outcall0` | Bridge interface name |
-| `--socket` | `/run/outcall/host.sock` | Host API socket path |
+| `--socket` | `/tmp/outcall/host.sock` | Host API socket path |

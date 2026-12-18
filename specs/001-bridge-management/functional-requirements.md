@@ -66,7 +66,7 @@ S001-FR-019.c `Nftables` — nft command failures
 
 ### Host socket lifecycle
 
-S001-FR-020 [P1] `outcalld` **MUST** accept a `--socket <path>` flag for the host API socket path (default: `/run/outcall/host.sock`, defined as `DEFAULT_HOST_SOCKET` in `outcall-api`).
+S001-FR-020 [P1] `outcalld` **MUST** accept a `--socket <path>` flag for the host API socket path (default: `/tmp/outcall/host.sock`, defined as `DEFAULT_HOST_SOCKET` in `outcall-api`).
 
 S001-FR-021 [P1] On startup, `outcalld` **MUST** create the parent directory of the socket path if it does not exist (`create_dir_all`).
 
