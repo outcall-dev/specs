@@ -5,7 +5,7 @@
 | S008-EC-001 | Host socket path in bind mounts | Reject before calling Docker API. Error identifies the denied path. This is the critical security invariant. |
 | S008-EC-002 | Target network does not exist | Return error. Do not create the container. |
 | S008-EC-003 | Docker daemon unreachable | Return error with descriptive message. |
-| S008-EC-004 | Container does not exist (stop/remove) | Succeed with `removed: false` / `stopped: false` (idempotent, S008-FR-034); no error. |
+| S008-EC-004 | Container does not exist (stop/remove) | Remove succeeds with `removed: false` (idempotent, S008-FR-034). Stop returns an error: `container "<name>" does not exist`. |
 | S008-EC-005 | Image not found locally (create) | Return error: `image "<image>" not found locally — pull it first`. Do not trigger implicit pull. |
 | S008-EC-006 | Image pull fails (network error, auth) | Return error with the upstream Docker message. |
 | S008-EC-007 | Stop called on already-stopped container | Return success with `stopped: false`. Idempotent. |

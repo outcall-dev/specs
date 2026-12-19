@@ -86,11 +86,11 @@ into a coverage service.
 | S012-FR-004 | Functional | P2 | Coverage badge in repo README | Draft |
 | S012-FR-005 | Functional | P2 | Add `outcall-api` unit tests | Done (58 API tests) |
 | S012-FR-006 | Functional | P2 | Add CLI unit tests for clap parsing | Done (42 CLI integration tests) |
-| S012-FR-007 | Functional | P2 | Add CLI integration tests over Unix socket | Done (cli_integration.rs) |
-| S012-FR-008 | Functional | P2 | DNS filter: NXDOMAIN, SERVFAIL, cache TTL, record-type tests | Done (proxy_dns_integration.rs) |
+| S012-FR-007 | Functional | P2 | Add CLI integration tests over Unix socket | Partial (cli_integration.rs: bridge, dns, proxy, network; privileged CI only) |
+| S012-FR-008 | Functional | P2 | DNS filter: NXDOMAIN, SERVFAIL, cache TTL, record-type tests | Partial (proxy_dns_integration.rs; no cache TTL expiry test) |
 | S012-FR-009 | Functional | P2 | Proxy integration test: HTTP and HTTPS happy paths | Done (proxy_http/https_integration.rs) |
 | S012-FR-010 | Functional | P2 | Proxy integration test: BLOCK at every layer | Done (proxy_http/https_integration.rs) |
-| S012-FR-011 | Functional | P2 | Agent API integration test: rule submission round-trip | Done (agent_api_integration.rs) |
+| S012-FR-011 | Functional | P2 | Agent API integration test: rule submission round-trip | Partial (agent_api_integration.rs covers rejections and host evaluate; no submission or verdict round-trip) |
 | S012-FR-012 | Functional | P2 | Dynamic rules integration test: insert + flush | Done (dynamic_rules_integration.rs) |
 | S012-FR-013 | Functional | P2 | TLS interception integration test (S011-AS-001..010) | Partial (configuration checks only) |
 | S012-FR-014 | Functional | P2 | Logging shape test (no secrets, structured fields) | Draft (test file missing) |
@@ -123,7 +123,8 @@ table is enforced per package or module.
 
 S012-FR-007.a `outcalld/tests/cli_integration.rs` — spawns `outcalld` on
 an ephemeral socket, then runs the `outcall` binary against it. Asserts
-on exit codes and stdout for every subcommand group.
+on exit codes and stdout for every subcommand group. Today it covers the
+bridge, dns, proxy and network groups.
 
 S012-FR-008.a `outcalld/tests/proxy_dns_integration.rs` — binds the DNS
 filter to an ephemeral UDP port, sends queries via `hickory-resolver`,

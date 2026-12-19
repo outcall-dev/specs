@@ -80,10 +80,16 @@ Stop a running container.
 { "success": true, "data": { "name": "outcall-a3f7b201", "stopped": true } }
 ```
 
-**Error response** (not running):
+**Already stopped** (success, idempotent; S008-EC-007):
 
 ```json
-{ "success": false, "error": "container \"outcall-a3f7b201\" is not running" }
+{ "success": true, "data": { "name": "outcall-a3f7b201", "stopped": false } }
+```
+
+**Error response** (no such managed container):
+
+```json
+{ "success": false, "error": "container \"outcall-a3f7b201\" does not exist" }
 ```
 
 ### S008-IF-003 POST /api/v1/container/remove [P1]
@@ -99,7 +105,7 @@ Remove a stopped container.
 }
 ```
 
-`force` is optional (default: `false`). If `true`, a running container is stopped first.
+`force` is optional (default: `false`). If `true`, a running container is killed and removed in one step (Docker force removal; no graceful stop). Without `force`, Docker refuses to remove a running container and its error is returned. Removing a container that does not exist succeeds with `removed: false`.
 
 **Success response** (`ApiResponse<ContainerRemoveResult>`):
 
@@ -107,11 +113,7 @@ Remove a stopped container.
 { "success": true, "data": { "name": "outcall-a3f7b201", "removed": true } }
 ```
 
-**Error response** (still running):
-
-```json
-{ "success": false, "error": "container \"outcall-a3f7b201\" is still running — stop it first or use force" }
-```
+**Error response** (still running, without `force`): Docker's conflict error, prefixed with the failed operation.
 
 ### S008-IF-004 GET /api/v1/containers [P1]
 
@@ -211,7 +213,7 @@ If the image is already present and up-to-date, `pulled` is `false`.
 
 ```
 outcall container create --image my-agent:latest                              # create on outcall-default
-outcall container create --image my-agent:latest --network staging            # create on outcall-staging
+outcall container create --image my-agent:latest --network outcall-staging    # create on outcall-staging (full network name)
 outcall container create --image my-agent:latest --name my-task               # create with custom suffix
 outcall container create --image my-agent:latest --memory 256m --cpu-shares 512
 outcall container list                                                        # list all agent containers
@@ -255,10 +257,10 @@ IP Address:   10.200.0.2
 Mounts:
   /run/outcall/agent.sock:/run/outcall/agent.sock:ro
   /usr/local/bin/outcall-agent:/usr/local/bin/outcall:ro
-Environment:
-  HTTP_PROXY=http://10.200.0.1:8080
-  HTTPS_PROXY=http://10.200.0.1:8080
-  NO_PROXY=localhost,127.0.0.1
+Environment (values redacted):
+  HTTP_PROXY=<redacted>
+  HTTPS_PROXY=<redacted>
+  NO_PROXY=<redacted>
 Created:      2026-04-21T14:30:00Z
 ```
 
