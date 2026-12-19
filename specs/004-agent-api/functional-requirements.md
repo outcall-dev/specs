@@ -61,6 +61,7 @@ S004-FR-014 [P2] `outcalld` **MUST** enforce per-container rate limits on the ag
 S004-FR-014.a Permission requests: max 100 requests per 10-second sliding window per container.
 S004-FR-014.b Rule request submissions: max 10 per minute per container.
 S004-FR-014.c Check-in: max 1 successful check-in per container lifecycle. Subsequent check-ins **MUST** return the existing session.
+S004-FR-014.d Pending rule requests: max 16 awaiting review per container. A further submission **MUST** be rejected with HTTP 429 until the operator approves or rejects one, so one container cannot fill the shared queue.
 
 ### Timeout behavior
 
