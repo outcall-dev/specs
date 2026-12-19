@@ -85,7 +85,7 @@ S007-US-007 [P2] As a host operator, I want to check DNS filter status so that I
 | S007-FR-002 | Functional | P1 | UDP and TCP listeners | Implemented |
 | S007-FR-003 | Functional | P1 | Tokio task lifecycle | Implemented |
 | S007-FR-004 | Functional | P1 | Bridge-up prerequisite | Implemented |
-| S007-FR-005 | Functional | P1 | Graceful shutdown | Implemented |
+| S007-FR-005 | Functional | P1 | Graceful shutdown | Partial |
 | S007-FR-006 | Functional | P1 | Container DNS configuration | Implemented |
 | S007-FR-007 | Functional | P1 | Query interception and parsing | Implemented |
 | S007-FR-008 | Functional | P1 | Rule engine evaluation | Implemented |
@@ -100,7 +100,7 @@ S007-US-007 [P2] As a host operator, I want to check DNS filter status so that I
 | S007-FR-017 | Functional | P2 | Cache TTL handling | Implemented |
 | S007-FR-018 | Functional | P2 | Cache invalidation on rule reload | Implemented |
 | S007-FR-019 | Functional | P2 | Cache size limit | Implemented |
-| S007-FR-020 | Functional | P1 | DNS over TCP fallback | Draft |
+| S007-FR-020 | Functional | P1 | DNS over TCP fallback | Implemented |
 | S007-FR-021 | Functional | P2 | DNSSEC pass-through | Draft |
 | S007-FR-022 | Functional | P1 | Query logging | Implemented |
 | S007-FR-023 | Functional | P1 | Performance latency budget | Draft |
@@ -147,7 +147,7 @@ S007-US-007 [P2] As a host operator, I want to check DNS filter status so that I
 | S007-IF-008 | Interface | P1 | DNS rule egress config | Implemented |
 | S007-EC-001 | Edge Case | P1 | DNS bind failure at startup | Implemented |
 | S007-EC-002 | Edge Case | P1 | All upstreams unreachable | Implemented |
-| S007-EC-003 | Edge Case | P1 | Upstream timeout | Implemented |
+| S007-EC-003 | Edge Case | P1 | Upstream timeout | Partial |
 | S007-EC-004 | Edge Case | P2 | Malformed DNS query | Implemented |
 | S007-EC-005 | Edge Case | P1 | Rule engine unavailable | Implemented |
 | S007-EC-006 | Edge Case | P2 | Query for outcalld's own address | Implemented |
@@ -156,7 +156,7 @@ S007-US-007 [P2] As a host operator, I want to check DNS filter status so that I
 | S007-EC-009 | Edge Case | P2 | Extremely long hostname | Implemented |
 | S007-EC-010 | Edge Case | P2 | Rapid duplicate queries | Draft |
 | S007-EC-011 | Edge Case | P2 | EDNS0 options | Implemented |
-| S007-EC-012 | Edge Case | P1 | Daemon shutdown mid-query | Implemented |
+| S007-EC-012 | Edge Case | P1 | Daemon shutdown mid-query | Partial |
 | S007-EC-013 | Edge Case | P2 | Upstream returns SERVFAIL | Implemented |
 | S007-EC-014 | Edge Case | P2 | PTR / reverse DNS queries | Implemented |
 | S007-EC-015 | Edge Case | P3 | DNS amplification prevention | Implemented |

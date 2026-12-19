@@ -33,9 +33,9 @@ produces the same output as before the `agent` field was added. No new required 
 
 ## S013-SC-004: SO_PEERCRED resolution path implemented
 
-**Test:** Unix socket connection from agent container → `SO_PEERCRED` → `/proc/<PID>/status`
-→ container IP → `lookup_container_name_by_ip` → agent name. All steps present and
-correctly chained.
+**Test:** Unix socket connection from agent container → `SO_PEERCRED` → `/proc/<PID>/cgroup`
+→ full container ID → container inspect, which must carry `managed-by=outcalld` → container
+name → agent name. All steps present and correctly chained.
 
 **Validation:** `cargo build --workspace` succeeds. `cargo clippy --all-targets --all-features`
 produces no new warnings. Existing socket credential tests (if any) still pass.

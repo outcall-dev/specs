@@ -155,7 +155,7 @@ The DNS server **MUST** comply with RFC 1035 for DNS message format. Specificall
 - Query and response messages **MUST** use the standard 12-byte header format
 - The QR bit **MUST** be set to 1 (response) in all outgoing messages
 - The AA (Authoritative Answer) bit **MUST** be set in NXDOMAIN responses
-- The RA (Recursion Available) bit **MUST** be set in all responses
+- The RA (Recursion Available) bit **MUST** be set in all responses to managed peers. A REFUSED response to an unmanaged peer clears it, because recursion is not available to that peer
 - The RD (Recursion Desired) bit from the query **MUST** be echoed in the response
 - NXDOMAIN responses **MUST** use RCODE 3
 - SERVFAIL responses (upstream failure) **MUST** use RCODE 2
