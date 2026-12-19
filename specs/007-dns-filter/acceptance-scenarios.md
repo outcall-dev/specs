@@ -31,12 +31,12 @@
 **And** `outcalld` returns NXDOMAIN
 **And** the log entry shows `matched_rule: null` and `decision: block`.
 
-### S007-AS-004 DNS server starts with bridge [P1]
+### S007-AS-004 DNS server starts with the daemon [P1]
 
-**Given** `outcalld` is running but the bridge is not yet up
-**When** the user runs `outcall bridge up`
-**And** the bridge comes up with gateway `10.200.0.1`
-**Then** the DNS server binds to `10.200.0.1:53` on both UDP and TCP
+**Given** `outcalld` starts and brings up the bridge with gateway `10.200.0.1`
+**When** startup completes
+**Then** the DNS server is bound to `10.200.0.1:53` on both UDP and TCP
+**And** a bind failure aborts daemon startup
 **And** `outcall dns status` shows `running: true` with the correct listen address
 **And** an info-level log entry records the DNS server startup.
 
@@ -50,13 +50,11 @@
 **And** all UDP and TCP sockets are closed
 **And** an info-level log entry records the DNS server shutdown.
 
-### S007-AS-006 Container resolv.conf points at outcalld [P1]
+### S007-AS-006 Container DNS points at outcalld [P1]
 
 **Given** `outcalld` is running with bridge gateway `10.200.0.1`
 **When** a container is started on an outcall network
-**Then** the container's `/etc/resolv.conf` contains `nameserver 10.200.0.1`
-**And** no other `nameserver` lines are present
-**And** `options ndots:0` is set
+**Then** `docker inspect` shows `HostConfig.Dns` equal to `["10.200.0.1"]` and `HostConfig.DnsOptions` equal to `["ndots:0"]`
 **And** DNS queries from the container go through `outcalld`.
 
 ### S007-AS-007 Upstream failover on timeout [P2]

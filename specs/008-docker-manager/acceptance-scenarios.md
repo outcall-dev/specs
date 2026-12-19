@@ -8,13 +8,12 @@
 **Then** `outcalld` creates and starts a Docker container with:
   - name: `outcall-<8-hex>` (e.g. `outcall-a3f7b201`)
   - network: `outcall-default`
-  - bind mount: `agent.sock` at `/run/outcall/agent.sock` (read-only)
-  - bind mount: shim at `/usr/local/bin/outcall` (read-only)
   - env: `HTTP_PROXY=http://<proxy-addr>`, `HTTPS_PROXY=http://<proxy-addr>`
   - DNS: set to DNS filter address
   - Docker network mode: `outcall-default`
   - init: enabled
   - label: `managed-by=outcalld`
+**And** no `agent.sock` or shim bind mounts are added: helper mounts are off unless `include_outcall_helper_mounts` is enabled through the host API (S008-FR-004)
 **And** the CLI prints `Container "outcall-a3f7b201" created and started.`
 **And** the command exits with code 0.
 

@@ -3,7 +3,7 @@
 ## Socket And Identity
 
 S005-FR-001 [P1] The shim **MUST** use `/run/outcall/agent.sock`, defined by
-`DEFAULT_AGENT_SOCKET`, and **MUST NOT** connect to the host control socket.
+`AGENT_SOCKET_CONTAINER_PATH` (not the host-side `DEFAULT_AGENT_SOCKET`), and **MUST NOT** connect to the host control socket.
 
 S005-FR-002 [P1] Before a policy-mediated invocation, the shim **MUST** connect
 to the agent socket. `--help` and `--version` **MAY** return static output without

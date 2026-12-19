@@ -29,7 +29,7 @@ S009-FR-008 [P1] Rule insertions and removals **MUST** be serialized (via a Toki
 
 S009-FR-009 [P2] `outcalld` **SHOULD** provide a "flush all dynamic rules" operation that removes all inserted allow rules while preserving the base drop rules.
 
-S009-FR-010 [P1] Dynamic rules **MUST NOT** survive a daemon restart. On startup, `outcalld` applies only the base ruleset (S001). Any previously active dynamic rules are gone — containers must re-request permission.
+S009-FR-010 [P1] Dynamic rules **MUST NOT** survive a daemon restart. On startup, `outcalld` applies only the base ruleset (S001). Any previously active dynamic rules are gone; grants are recreated only by new DNS `direct_ip` matches or operator allow requests.
 
 ### Default policy
 
@@ -43,4 +43,4 @@ S009-FR-014 [P1] If deletion of an individual dynamic rule fails, `outcalld` **M
 
 S009-FR-015 [P1] A dynamic rule request **MAY** include `expires_in_secs`. When present, it **MUST** be between 1 and `MAX_DYNAMIC_RULE_TTL_SECS` (86,400) inclusive. `outcalld` **MUST** remove the rule no later than one expiry sweep interval after its deadline. Omitting the field creates an explicit persistent grant that remains subject to container cleanup, flush, policy reset, and daemon restart.
 
-S009-FR-016 [P1] Re-inserting an equivalent temporary managed rule **MUST** renew its deadline without adding another nftables rule. A DNS-managed renewal **MUST NOT** narrow a persistent host-operator grant. A trusted host-operator request **MUST** be authoritative and may change an equivalent rule between temporary and persistent forms.
+S009-FR-016 [P1] Re-inserting an equivalent temporary managed rule **MUST** renew its deadline without adding another nftables rule. A DNS-managed renewal **MUST NOT** narrow a persistent host-operator grant, and **MUST NOT** move an existing temporary rule's deadline earlier. A trusted host-operator request **MUST** be authoritative and may change an equivalent rule between temporary and persistent forms.

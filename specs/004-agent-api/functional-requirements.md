@@ -4,7 +4,7 @@
 
 S004-FR-001 [P1] `outcalld` **MUST** create the `agent.sock` Unix domain socket. The agent process **MUST NOT** create, bind, or modify the socket. The socket is a server socket owned by `outcalld`.
 
-S004-FR-002 [P1] The default socket path **MUST** be `/run/outcall/agent.sock`, defined as `DEFAULT_AGENT_SOCKET` in `outcall-api`. The path **MUST** be configurable via `outcalld --agent-socket <path>`; `--agent-socket-host-path` remains a compatibility alias.
+S004-FR-002 [P1] The default host-side socket path **MUST** be `/tmp/outcall/agent.sock`, defined as `DEFAULT_AGENT_SOCKET` in `outcall-api`. Managed containers reach it at `/run/outcall/agent.sock`, defined as `AGENT_SOCKET_CONTAINER_PATH`. The path **MUST** be configurable via `outcalld --agent-socket <path>`; `--agent-socket-host-path` remains a compatibility alias.
 
 S004-FR-003 [P1] `outcalld` **MUST** remove the socket file on clean shutdown (SIGINT, SIGTERM). If the socket file already exists at startup, `outcalld` **MUST** remove it before binding (stale socket recovery).
 
@@ -61,6 +61,7 @@ S004-FR-014 [P2] `outcalld` **MUST** enforce per-container rate limits on the ag
 S004-FR-014.a Permission requests: max 100 requests per 10-second sliding window per container.
 S004-FR-014.b Rule request submissions: max 10 per minute per container.
 S004-FR-014.c Check-in: max 1 successful check-in per container lifecycle. Subsequent check-ins **MUST** return the existing session.
+S004-FR-014.d Pending rule requests: max 16 awaiting review per container. A further submission **MUST** be rejected with HTTP 429 until the operator approves or rejects one, so one container cannot fill the shared queue.
 
 ### Timeout behavior
 

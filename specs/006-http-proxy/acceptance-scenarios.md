@@ -29,10 +29,10 @@
 **And** the rule engine allows `network.hostname == "api.github.com"`
 **When** the agent opens an HTTPS connection to `api.github.com:443` via the proxy
 **Then** the proxy receives a `CONNECT api.github.com:443` request
+**And** the proxy responds with `200 Connection Established` (the client sends its ClientHello only after this)
 **And** the proxy peeks at the TLS ClientHello to extract SNI `api.github.com`
 **And** the proxy evaluates with `network.hostname = "api.github.com"`, `http.method = "CONNECT"`
 **And** the rule engine returns ALLOW
-**And** the proxy responds with `200 Connection Established`
 **And** the proxy tunnels raw bytes between the agent and `api.github.com:443`
 **And** the TLS handshake completes end-to-end (proxy does not decrypt).
 

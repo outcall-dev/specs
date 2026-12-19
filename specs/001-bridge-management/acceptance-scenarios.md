@@ -32,9 +32,10 @@
 ### S001-AS-005 Teardown: happy path [P1]
 
 **Given** the bridge is up with nftables rules active
+**And** no managed containers or managed networks exist
 **When** `outcall bridge down` is called
-**Then** the nftables table is deleted
-**And** the bridge interface is brought down and removed
+**Then** the bridge interface is brought down and removed
+**And** the nftables table is deleted
 **And** `ip link show outcall0` fails (interface gone)
 **And** `nft list table inet outcall` fails (table gone).
 

@@ -81,10 +81,10 @@ identity timeout. Timeout rejects the request rather than omitting identity.
 
 ---
 
-## S013-EC-008: PID does not exist when reading `/proc/<PID>/status`
+## S013-EC-008: PID does not exist when reading `/proc/<PID>/cgroup`
 
 **Condition:** The PID from `SO_PEERCRED` has already exited between the accept and the
-time we read `/proc/<PID>/status`.
+time we read `/proc/<PID>/cgroup`.
 
 **Expected behavior:** The request is rejected because caller identity cannot be proven.
 

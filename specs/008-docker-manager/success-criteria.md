@@ -7,7 +7,7 @@
 | S008-SC-003 | The created container is attached to the specified outcall-managed network, confirmed by `docker network inspect`. |
 | S008-SC-004 | With helper mounts explicitly enabled, `/usr/local/bin/outcall` exists and is executable, `/run/outcall/agent.sock` exists, and the host socket path (`host.sock`) is NOT accessible from inside the container. With the field omitted, neither helper is mounted. |
 | S008-SC-005 | Inside the container, `echo $HTTP_PROXY` and `echo $HTTPS_PROXY` return the proxy address. |
-| S008-SC-006 | Inside the container, `/etc/resolv.conf` points at the DNS filter address. |
+| S008-SC-006 | The container is created with `HostConfig.Dns` set to the DNS filter address and `DnsOptions` `ndots:0`, so its lookups reach the DNS filter. |
 | S008-SC-007 | `outcall container stop` followed by `outcall container remove` completes the full lifecycle without errors. |
 | S008-SC-008 | `outcall container list` accurately reflects all outcall-managed containers and their states. |
 | S008-SC-009 | No shell-outs to the `docker` CLI from `outcalld`. |
