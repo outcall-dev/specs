@@ -204,7 +204,7 @@ Query the status of a previously submitted rule request. Requires `Bearer <token
 }
 ```
 
-**Error response** (403 -- request belongs to another container):
+**Error response** (404 -- request belongs to another container):
 
 ```json
 {
@@ -213,7 +213,7 @@ Query the status of a previously submitted rule request. Requires `Bearer <token
 }
 ```
 
-Note: a 403 for cross-container access **MUST** return the same 404-style message to avoid confirming the existence of another container's request.
+Note: cross-container access **MUST** return the same 404 status and message as a missing request, to avoid confirming the existence of another container's request.
 
 ---
 

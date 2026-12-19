@@ -14,10 +14,10 @@ S007-FR-005 [P1] On daemon shutdown, the DNS server **MUST** stop accepting new 
 
 ### Container resolv.conf injection
 
-S007-FR-006 [P1] When `outcalld` starts a container on an outcall network, it **MUST** configure the container's `/etc/resolv.conf` to use the bridge gateway IP as the sole nameserver. The generated resolv.conf **MUST** contain:
-S007-FR-006.a `nameserver <bridge_gateway_ip>` as the only nameserver line
-S007-FR-006.b `options ndots:0` to prevent search domain appending for FQDNs
-S007-FR-006.c No `search` directive
+S007-FR-006 [P1] When `outcalld` starts a container on an outcall network, it **MUST** configure the container's DNS so that every lookup reaches the bridge gateway IP (S007-IF-007):
+S007-FR-006.a Docker `HostConfig.Dns` is exactly `[<bridge_gateway_ip>]`
+S007-FR-006.b `HostConfig.DnsOptions` includes `ndots:0` to prevent search domain appending for FQDNs
+S007-FR-006.c No DNS search domains are configured
 
 ### Query interception and parsing
 

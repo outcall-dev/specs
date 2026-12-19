@@ -2,7 +2,7 @@
 
 | ID | Scenario | Expected Behavior |
 |----|----------|-------------------|
-| S007-EC-001 | Bridge not up (DNS start) | DNS server does not bind. It waits for the bridge-up event. `outcall dns status` reports `inactive (bridge not up)`. |
+| S007-EC-001 | DNS listen address cannot be bound at startup | Daemon startup fails with `DNS filter failed to bind <address>`; the DNS server is started once at startup and is not restarted by `outcall bridge up` or `down`. `outcall dns status` reports `inactive` whenever the server is not running. |
 | S007-EC-002 | All upstream resolvers unreachable | `outcalld` returns SERVFAIL (RCODE 2) to the container. A warn-level log entry records the failure. The query is not retried automatically. |
 | S007-EC-003 | Upstream resolver times out | `outcalld` waits `DNS_UPSTREAM_TIMEOUT_MS` then tries the next upstream. If all upstreams time out, returns SERVFAIL. |
 | S007-EC-004 | Malformed DNS query | `outcalld` drops the packet silently for UDP. For TCP, it closes the connection. A debug-level log entry records the malformed query. |

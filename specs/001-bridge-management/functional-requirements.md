@@ -22,10 +22,10 @@ S001-FR-008 [P1] Before applying rules, `outcalld` **MUST** delete any existing 
 
 ### Teardown
 
-S001-FR-009 [P1] Teardown **MUST** execute in this order:
-S001-FR-009.a Delete the `inet outcall` nftables table (warn on failure, do not abort).
-S001-FR-009.b Bring the bridge interface down.
-S001-FR-009.c Delete the bridge interface via netlink.
+S001-FR-009 [P1] Teardown **MUST** refuse while managed containers or managed networks exist, and otherwise execute in this order, so that the bridge never forwards without the base policy:
+S001-FR-009.a Bring the bridge interface down and delete it via netlink.
+S001-FR-009.b Delete the `inet outcall` nftables table.
+S001-FR-009.c Stop at the first failure and report it.
 
 S001-FR-010 [P1] When `outcalld` receives SIGINT (Ctrl-C) or SIGTERM, it **MUST NOT** execute the bridge teardown sequence. It **MUST** atomically replace the active `inet outcall` table with the strict base policy, removing dynamic direct-egress grants while preserving the bridge interface so managed containers that outlive the daemon remain fail closed. Teardown occurs only through the explicit `POST /api/v1/bridge/down` operation after managed workloads have stopped.
 
@@ -51,7 +51,7 @@ S001-FR-014.c `POST /api/v1/bridge/down` — teardown
 
 S001-FR-015 [P1] The `outcall` CLI **MUST** provide `bridge status`, `bridge up`, and `bridge down` subcommands that talk to the host API.
 
-S001-FR-016 [P1] The bridge module and API module **MUST** be gated with `#[cfg(target_os = "linux")]`. On non-Linux platforms, `outcalld` **MUST** log a warning and skip bridge initialization.
+S001-FR-016 [P1] The bridge module and API module **MUST** be gated with `#[cfg(target_os = "linux")]`. On non-Linux platforms, `outcalld` **MUST** exit with an error that points the operator at `outcall daemon start`, which runs the Linux daemon in a container.
 
 S001-FR-017 [P1] Bridge management **MUST** run as a Tokio task within the `outcalld` process. The `BridgeManager` **MUST** be shared via `Arc<Mutex<BridgeManager>>` between the API handlers and the main task.
 

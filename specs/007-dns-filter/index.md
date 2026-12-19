@@ -13,8 +13,8 @@
 The DNS filter is an application-layer name resolution gateway that prevents
 agent containers from resolving hostnames that policy does not permit. It runs
 as a Tokio task inside `outcalld`, listening for DNS queries on the bridge IP
-(e.g., `10.200.0.1:53`). Agent containers have their `/etc/resolv.conf`
-configured to use this address as their sole nameserver.
+(e.g., `10.200.0.1:53`). Agent containers are created with this address
+as their only Docker DNS server.
 
 When a query arrives, the filter extracts the hostname and query type, builds a
 `DnsContext` (S003), and evaluates it against the rule engine. Allowed queries
@@ -37,7 +37,7 @@ agent can discover.
 ### How it works
 
 1. `outcalld` starts a DNS server on the bridge gateway IP, port 53 (UDP and TCP)
-2. Agent containers have `/etc/resolv.conf` pointing at this DNS server
+2. Agent containers are created with this DNS server as their only Docker DNS server
 3. Agent sends a DNS query (e.g., `A api.github.com`)
 4. `outcalld` extracts `dns.query` and `dns.record_type` from the query
 5. The rule engine (S003) evaluates the request
@@ -86,7 +86,7 @@ S007-US-007 [P2] As a host operator, I want to check DNS filter status so that I
 | S007-FR-003 | Functional | P1 | Tokio task lifecycle | Implemented |
 | S007-FR-004 | Functional | P1 | Bridge-up prerequisite | Implemented |
 | S007-FR-005 | Functional | P1 | Graceful shutdown | Implemented |
-| S007-FR-006 | Functional | P1 | Container resolv.conf injection | Implemented |
+| S007-FR-006 | Functional | P1 | Container DNS configuration | Implemented |
 | S007-FR-007 | Functional | P1 | Query interception and parsing | Implemented |
 | S007-FR-008 | Functional | P1 | Rule engine evaluation | Implemented |
 | S007-FR-009 | Functional | P1 | CEL context variables | Implemented |
@@ -124,9 +124,9 @@ S007-US-007 [P2] As a host operator, I want to check DNS filter status so that I
 | S007-AS-001 | Acceptance | P1 | Allowed query resolved | Implemented |
 | S007-AS-002 | Acceptance | P1 | Blocked query returns NXDOMAIN | Implemented |
 | S007-AS-003 | Acceptance | P1 | No matching rule defaults to block | Implemented |
-| S007-AS-004 | Acceptance | P1 | DNS server starts after bridge | Implemented |
+| S007-AS-004 | Acceptance | P1 | DNS server starts with the daemon | Implemented |
 | S007-AS-005 | Acceptance | P1 | Graceful shutdown drains queries | Draft |
-| S007-AS-006 | Acceptance | P1 | Container resolv.conf points at outcalld | Implemented |
+| S007-AS-006 | Acceptance | P1 | Container DNS points at outcalld | Implemented |
 | S007-AS-007 | Acceptance | P2 | Upstream failover on timeout | Draft |
 | S007-AS-008 | Acceptance | P2 | Cached response served | Implemented |
 | S007-AS-009 | Acceptance | P2 | Cache invalidated on rule reload | Implemented |
@@ -143,9 +143,9 @@ S007-US-007 [P2] As a host operator, I want to check DNS filter status so that I
 | S007-IF-004 | Interface | P1 | CLI commands | Implemented |
 | S007-IF-005 | Interface | P1 | CLI output format | Implemented |
 | S007-IF-006 | Interface | P1 | DNS wire protocol (RFC 1035) | Implemented |
-| S007-IF-007 | Interface | P1 | resolv.conf format | Implemented |
+| S007-IF-007 | Interface | P1 | Container DNS configuration | Implemented |
 | S007-IF-008 | Interface | P1 | DNS rule egress config | Implemented |
-| S007-EC-001 | Edge Case | P1 | Bridge not up | Implemented |
+| S007-EC-001 | Edge Case | P1 | DNS bind failure at startup | Implemented |
 | S007-EC-002 | Edge Case | P1 | All upstreams unreachable | Implemented |
 | S007-EC-003 | Edge Case | P1 | Upstream timeout | Implemented |
 | S007-EC-004 | Edge Case | P2 | Malformed DNS query | Implemented |
@@ -167,7 +167,7 @@ S007-US-007 [P2] As a host operator, I want to check DNS filter status so that I
 | S007-SC-003 | Success | P1 | Blocked query returns NXDOMAIN | Implemented |
 | S007-SC-004 | Success | P1 | Default block on no matching rule | Implemented |
 | S007-SC-005 | Success | P1 | Latency under budget | Draft |
-| S007-SC-006 | Success | P1 | Container resolv.conf verified | Implemented |
+| S007-SC-006 | Success | P1 | Container DNS verified | Implemented |
 | S007-SC-007 | Success | P2 | Cache hit avoids upstream call | Implemented |
 | S007-SC-008 | Success | P1 | Audit log entries for all queries | Implemented |
 | S007-SC-009 | Success | P1 | Clean shutdown (no leaked sockets) | Implemented |
